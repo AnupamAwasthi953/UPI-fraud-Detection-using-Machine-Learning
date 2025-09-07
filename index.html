@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Guard - Real-time Fraud Detection System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/chart.js" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-shield-alt"></i> UPI Guard
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#" onclick="showPage('home')">Home</a>
+                <a class="nav-link" href="#" onclick="showPage('login')">Login</a>
+                <a class="nav-link d-none" id="nav-dashboard" href="#" onclick="showDashboard()">Dashboard</a>
+                <a class="nav-link d-none" id="nav-logout" href="#" onclick="logout()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <section id="home-page" class="page-content">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="container">
+                <div class="row align-items-center min-vh-100 py-5">
+                    <div class="col-lg-6">
+                        <h1 class="hero-title">UPI Guard</h1>
+                        <h2 class="hero-subtitle">Real-time Fraud Detection System</h2>
+                        <p class="lead">Protect your UPI transactions with AI-powered fraud detection. Real-time analysis, advanced machine learning, and secure authentication.</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn--primary btn--lg me-3" onclick="showPage('login')">
+                                <i class="fas fa-play-circle"></i> Get Started
+                            </button>
+                            <button class="btn btn--outline btn--lg" onclick="showPage('login')">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/d0497db0-a2cf-4705-8306-419fed0a9dae.png" 
+                             alt="UPI Guard System Architecture" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h3>Advanced Fraud Detection Features</h3>
+                    <p class="text-muted">Powered by state-of-the-art machine learning algorithms</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card feature-card h-100">
+                            <div class="card__body text-center">
+                                <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                                <h5>AI-Powered Detection</h5>
+                                <p>Advanced neural networks analyze transaction patterns in real-time</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card feature-card h-100">
+                            <div class="card__body text-center">
+                                <i class="fas fa-bolt fa-3x text-warning mb-3"></i>
+                                <h5>Real-time Processing</h5>
+                                <p>Instant fraud analysis with sub-second response times</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card feature-card h-100">
+                            <div class="card__body text-center">
+                                <i class="fas fa-lock fa-3x text-success mb-3"></i>
+                                <h5>Secure Authentication</h5>
+                                <p>Multi-factor authentication and behavioral analysis</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="stats-section py-5 bg-light">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <h2 class="stat-number">96.7%</h2>
+                            <p class="stat-label">Accuracy</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <h2 class="stat-number">91.7%</h2>
+                            <p class="stat-label">Precision</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <h2 class="stat-number">45K+</h2>
+                            <p class="stat-label">Transactions</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <h2 class="stat-number">₹12.5L</h2>
+                            <p class="stat-label">Fraud Blocked</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ML Performance Chart -->
+        <div class="chart-section py-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="card">
+                            <div class="card__header">
+                                <h4>Machine Learning Model Performance</h4>
+                            </div>
+                            <div class="card__body">
+                                <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/d36831f34c5acf81f427bd6f997c3913/16b43253-2bc3-49d1-8772-e329939cb123/9e87a35c.png" 
+                                     alt="ML Model Performance Comparison" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Page -->
+    <section id="login-page" class="page-content d-none">
+        <div class="container">
+            <div class="row justify-content-center align-items-center min-vh-100">
+                <div class="col-md-6 col-lg-5">
+                    <div class="card login-card">
+                        <div class="card__body">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                                <h3>UPI Guard Login</h3>
+                            </div>
+
+                            <!-- Login Type Toggle -->
+                            <div class="login-toggle mb-4">
+                                <button class="btn btn--primary active" id="user-login-btn" onclick="switchLoginType('user')">User Login</button>
+                                <button class="btn btn--outline" id="admin-login-btn" onclick="switchLoginType('admin')">Admin Login</button>
+                            </div>
+
+                            <!-- User Login Form -->
+                            <form id="user-login-form">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Mobile Number</label>
+                                    <input type="tel" class="form-control" id="user-mobile" placeholder="Enter mobile number" required>
+                                </div>
+                                <div id="otp-section" class="d-none">
+                                    <div class="form-group mb-3">
+                                        <label class="form-label">OTP</label>
+                                        <input type="text" class="form-control" id="user-otp" placeholder="Enter OTP">
+                                        <small class="text-muted">Demo OTP: <span id="demo-otp" class="text-primary">123456</span></small>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width" id="user-login-submit">Send OTP</button>
+                            </form>
+
+                            <!-- Admin Login Form -->
+                            <form id="admin-login-form" class="d-none">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" class="form-control" id="admin-username" placeholder="admin" required>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="admin-password" placeholder="admin" required>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width">Admin Login</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Dashboard -->
+    <section id="user-dashboard" class="page-content d-none">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-12">
+                    <div class="welcome-banner mb-4">
+                        <h2>Welcome back, <span id="user-name">Rahul Kumar</span>!</h2>
+                        <p class="text-muted">Your account is secure and protected</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Profile Card -->
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card__body text-center">
+                            <i class="fas fa-user-circle fa-4x text-primary mb-3"></i>
+                            <h5 id="profile-name">Rahul Kumar</h5>
+                            <p class="text-muted" id="profile-mobile">+91 9876543210</p>
+                            <div class="status status--success">
+                                <i class="fas fa-shield-check"></i> Account Secure
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card__header">
+                            <h5>Quick Actions</h5>
+                        </div>
+                        <div class="card__body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <button class="btn btn--primary btn--full-width" onclick="showPaymentForm()">
+                                        <i class="fas fa-money-bill-wave"></i> Make Payment
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn--outline btn--full-width" onclick="showTransactionHistory()">
+                                        <i class="fas fa-history"></i> View History
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card__header">
+                            <h5>Recent Transactions</h5>
+                        </div>
+                        <div class="card__body">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Transaction ID</th>
+                                            <th>Recipient</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                            <th>Risk</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="user-transactions">
+                                        <!-- Transactions will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" class="page-content d-none">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-12">
+                    <h2>Admin Dashboard</h2>
+                    <p class="text-muted">Real-time fraud monitoring and system analytics</p>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="card stat-card-admin">
+                        <div class="card__body">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-users fa-2x text-primary"></i>
+                                <div class="ms-3">
+                                    <h4>1,250</h4>
+                                    <p class="mb-0">Total Users</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card-admin">
+                        <div class="card__body">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-exchange-alt fa-2x text-success"></i>
+                                <div class="ms-3">
+                                    <h4>45,670</h4>
+                                    <p class="mb-0">Transactions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card-admin">
+                        <div class="card__body">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-exclamation-triangle fa-2x text-warning"></i>
+                                <div class="ms-3">
+                                    <h4>2,834</h4>
+                                    <p class="mb-0">Fraud Detected</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card-admin">
+                        <div class="card__body">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-shield-alt fa-2x text-danger"></i>
+                                <div class="ms-3">
+                                    <h4>₹12.5L</h4>
+                                    <p class="mb-0">Blocked Amount</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Transaction Monitoring -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card__header d-flex justify-content-between align-items-center">
+                            <h5>Live Transaction Monitoring</h5>
+                            <div class="status status--success">
+                                <i class="fas fa-circle"></i> Live
+                            </div>
+                        </div>
+                        <div class="card__body">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Transaction ID</th>
+                                            <th>Sender</th>
+                                            <th>Receiver</th>
+                                            <th>Amount</th>
+                                            <th>Risk Level</th>
+                                            <th>Status</th>
+                                            <th>Time</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-transactions">
+                                        <!-- Transactions will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card__header">
+                            <h5>Fraud Alerts</h5>
+                        </div>
+                        <div class="card__body">
+                            <div id="fraud-alerts">
+                                <!-- Alerts will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Make Payment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="payment-form">
+                    <div class="modal-body">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Recipient Mobile/UPI ID</label>
+                            <input type="text" class="form-control" id="payment-recipient" placeholder="Enter mobile or UPI ID" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Amount (₹)</label>
+                            <input type="number" class="form-control" id="payment-amount" placeholder="Enter amount" min="1" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Description</label>
+                            <input type="text" class="form-control" id="payment-description" placeholder="Payment description (optional)">
+                        </div>
+
+                        <!-- Fraud Analysis Section -->
+                        <div id="fraud-analysis" class="d-none">
+                            <div class="alert alert-info">
+                                <i class="fas fa-cog fa-spin"></i> Analyzing transaction for fraud...
+                            </div>
+                            <div class="progress mb-3">
+                                <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Fraud Result -->
+                        <div id="fraud-result" class="d-none">
+                            <div class="alert" id="fraud-alert">
+                                <h6 id="fraud-title"></h6>
+                                <p id="fraud-message"></p>
+                                <div class="fraud-details">
+                                    <small>Risk Score: <span id="risk-score"></span></small><br>
+                                    <small>Risk Factors: <span id="risk-factors"></span></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn--outline" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn--primary" id="payment-submit">Analyze & Pay</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-bell text-primary me-2"></i>
+                <strong class="me-auto">UPI Guard</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                <!-- Toast message will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

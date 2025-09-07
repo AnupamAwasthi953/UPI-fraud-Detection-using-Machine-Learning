@@ -1,0 +1,166 @@
+/* Custom CSS for UPI Guard */
+:root {
+    --primary-color: #007bff;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 80px 0;
+}
+
+.feature-card {
+    transition: transform 0.3s ease-in-out;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.fraud-indicator {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.fraud-high {
+    background-color: #dc3545;
+    color: white;
+}
+
+.fraud-medium {
+    background-color: #ffc107;
+    color: black;
+}
+
+.fraud-low {
+    background-color: #28a745;
+    color: white;
+}
+
+.transaction-row.blocked {
+    background-color: #f8d7da !important;
+}
+
+.transaction-row.success {
+    background-color: #d1edff !important;
+}
+
+.dashboard-stat {
+    background: linear-gradient(45deg, var(--primary-color), #0056b3);
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.payment-form {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.otp-input {
+    font-size: 1.5em;
+    text-align: center;
+    letter-spacing: 0.5em;
+    font-weight: bold;
+}
+
+.security-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #28a745;
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+}
+
+.progress-bar-fraud {
+    background: linear-gradient(90deg, #28a745 0%, #ffc107 50%, #dc3545 100%);
+}
+
+.navbar-brand {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.btn-fraud-check {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    border: none;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-fraud-check:hover {
+    background: linear-gradient(45deg, #20c997, #28a745);
+    transform: scale(1.05);
+}
+
+.alert-fraud {
+    background: linear-gradient(45deg, #dc3545, #c82333);
+    border: none;
+    color: white;
+}
+
+.alert-safe {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    border: none;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 40px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2em;
+    }
+
+    .dashboard-stat {
+        margin-bottom: 15px;
+    }
+}
+
+/* Animation for fraud detection */
+@keyframes fraudScan {
+    0% { background-color: #f8f9fa; }
+    50% { background-color: #fff3cd; }
+    100% { background-color: #f8f9fa; }
+}
+
+.scanning {
+    animation: fraudScan 2s ease-in-out;
+}
+
+/* Loading spinner */
+.fraud-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

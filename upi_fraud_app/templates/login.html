@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Login - UPI Guard{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header text-center">
+                <h4><i class="fas fa-sign-in-alt"></i> Login to UPI Guard</h4>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-primary active" id="userLoginBtn">User Login</button>
+                        <button type="button" class="btn btn-outline-primary" id="adminLoginBtn">Admin Login</button>
+                    </div>
+                </div>
+
+                <!-- User Login Form -->
+                <div id="userLoginForm">
+                    <form id="userLogin">
+                        <div class="mb-3">
+                            <label for="mobile" class="form-label">Mobile Number</label>
+                            <input type="tel" class="form-control" id="mobile" name="mobile" placeholder="Enter your mobile number" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Send OTP</button>
+                    </form>
+
+                    <div id="otpForm" style="display: none;">
+                        <hr>
+                        <h6>Enter OTP</h6>
+                        <form id="verifyOTP">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="otp" name="otp" placeholder="Enter 6-digit OTP" maxlength="6" required>
+                                <input type="hidden" id="otpMobile" name="mobile">
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Verify OTP</button>
+                        </form>
+                        <div id="otpDisplay" class="alert alert-info mt-2" style="display: none;">
+                            <small>Demo OTP: <span id="generatedOTP"></span></small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Login Form -->
+                <div id="adminLoginForm" style="display: none;">
+                    <form action="{{ url_for('admin_login') }}" method="POST">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" name="username" placeholder="Enter admin username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" name="password" placeholder="Enter admin password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Admin Login</button>
+                    </form>
+                    <div class="mt-3">
+                        <small class="text-muted">Demo credentials: admin/admin</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function() {
+    // Toggle between user and admin login
+    $('#userLoginBtn').click(function() {
+        $(this).addClass('active');
+        $('#adminLoginBtn').removeClass('active');
+        $('#userLoginForm').show();
+        $('#adminLoginForm').hide();
+    });
+
+    $('#adminLoginBtn').click(function() {
+        $(this).addClass('active');
+        $('#userLoginBtn').removeClass('active');
+        $('#adminLoginForm').show();
+        $('#userLoginForm').hide();
+    });
+
+    // User login - Send OTP
+    $('#userLogin').submit(function(e) {
+        e.preventDefault();
+
+        $.ajax({
+            url: '/user_login',
+            method: 'POST',
+            data: $(this).serialize(),
+            success: function(response) {
+                if (response.success) {
+                    $('#otpMobile').val($('#mobile').val());
+                    $('#otpForm').show();
+                    $('#generatedOTP').text(response.otp);
+                    $('#otpDisplay').show();
+                    $('#userLogin').hide();
+                } else {
+                    alert(response.message);
+                }
+            }
+        });
+    });
+
+    // Verify OTP
+    $('#verifyOTP').submit(function(e) {
+        e.preventDefault();
+
+        $.ajax({
+            url: '/verify_otp',
+            method: 'POST',
+            data: $(this).serialize(),
+            success: function(response) {
+                if (response.success) {
+                    window.location.href = response.redirect;
+                } else {
+                    alert(response.message);
+                }
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

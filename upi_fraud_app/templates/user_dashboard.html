@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard - UPI Guard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2><i class="fas fa-user"></i> Welcome, {{ user[1] }}!</h2>
+        <p class="lead">Secure UPI transactions with real-time fraud protection</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-user-circle"></i> Profile Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong> {{ user[1] }}</p>
+                <p><strong>Mobile:</strong> {{ user[3] }}</p>
+                <p><strong>Email:</strong> {{ user[2] }}</p>
+                <p><strong>State:</strong> {{ user[6] }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-money-bill-wave"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('make_payment') }}" class="btn btn-primary btn-block mb-2">
+                    <i class="fas fa-paper-plane"></i> Make Payment
+                </a>
+                <button class="btn btn-outline-secondary btn-block" onclick="alert('Feature coming soon!')">
+                    <i class="fas fa-qrcode"></i> Scan QR Code
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-shield-alt"></i> Security Status</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-check-circle text-success fa-2x me-3"></i>
+                    <div>
+                        <h6>Protected</h6>
+                        <small class="text-muted">Real-time fraud monitoring active</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-history"></i> Recent Transactions</h5>
+            </div>
+            <div class="card-body">
+                {% if transactions %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Receiver</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Fraud Risk</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for transaction in transactions %}
+                            <tr>
+                                <td><small>{{ transaction[1] }}</small></td>
+                                <td>{{ transaction[12] or 'Unknown' }}</td>
+                                <td>₹{{ "%.2f"|format(transaction[4]) }}</td>
+                                <td>
+                                    {% if transaction[6] == 'SUCCESS' %}
+                                        <span class="badge bg-success">{{ transaction[6] }}</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">{{ transaction[6] }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if transaction[7] == 1 %}
+                                        <span class="badge bg-danger">High Risk</span>
+                                    {% else %}
+                                        <span class="badge bg-success">Safe</span>
+                                    {% endif %}
+                                </td>
+                                <td><small>{{ transaction[9] }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-history fa-3x text-muted mb-3"></i>
+                    <h5>No transactions yet</h5>
+                    <p class="text-muted">Start making secure payments with UPI Guard</p>
+                    <a href="{{ url_for('make_payment') }}" class="btn btn-primary">Make Your First Payment</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

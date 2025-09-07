@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}View Transactions - UPI Guard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2><i class="fas fa-list"></i> All Transactions</h2>
+        <p class="lead">Monitor and analyze all UPI transactions</p>
+    </div>
+</div>
+
+{% if transactions %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Sender</th>
+                                <th>Receiver</th>
+                                <th>Amount</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Fraud Risk</th>
+                                <th>Probability</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for transaction in transactions %}
+                            <tr class="{% if transaction[7] == 1 %}table-danger{% endif %}">
+                                <td><small><strong>{{ transaction[1] }}</strong></small></td>
+                                <td>{{ transaction[10] or 'Unknown' }}</td>
+                                <td>{{ transaction[11] or 'Unknown' }}</td>
+                                <td><strong>₹{{ "%.2f"|format(transaction[4]) }}</strong></td>
+                                <td>{{ transaction[5] }}</td>
+                                <td>
+                                    {% if transaction[6] == 'SUCCESS' %}
+                                        <span class="badge bg-success">{{ transaction[6] }}</span>
+                                    {% elif transaction[6] == 'BLOCKED' %}
+                                        <span class="badge bg-danger">{{ transaction[6] }}</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">{{ transaction[6] }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if transaction[7] == 1 %}
+                                        <span class="badge bg-danger">
+                                            <i class="fas fa-exclamation-triangle"></i> FRAUD
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-check"></i> SAFE
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar {% if transaction[8] > 0.7 %}bg-danger{% elif transaction[8] > 0.3 %}bg-warning{% else %}bg-success{% endif %}" 
+                                             role="progressbar" 
+                                             style="width: {{ (transaction[8] * 100) | int }}%"
+                                             aria-valuenow="{{ (transaction[8] * 100) | int }}" 
+                                             aria-valuemin="0" 
+                                             aria-valuemax="100">
+                                            {{ "%.1f"|format(transaction[8] * 100) }}%
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><small>{{ transaction[9] }}</small></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="viewDetails('{{ transaction[1] }}')">
+                                        <i class="fas fa-eye"></i> Details
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="text-center py-5">
+            <i class="fas fa-exchange-alt fa-4x text-muted mb-3"></i>
+            <h4>No Transactions Found</h4>
+            <p class="text-muted">No transactions have been recorded yet.</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function viewDetails(transactionId) {
+    alert('Transaction Details for: ' + transactionId + '\n\nDetailed analysis and fraud indicators would be shown here in a full implementation.');
+}
+</script>
+{% endblock %}
